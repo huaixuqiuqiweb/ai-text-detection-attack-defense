@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>文本 AI 检测 / 去 AI 特征攻防实验 · 对比图表</title>
+<style>body{font-family:"Microsoft YaHei",system-ui,sans-serif;max-width:1080px;margin:0 auto;
+padding:32px;background:#f7f8fa;color:#1f2937}h1{font-size:26px}header{border-bottom:2px solid #c0392b;padding-bottom:14px}
+section{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:18px;margin:22px 0;
+box-shadow:0 1px 3px rgba(0,0,0,.05)}h2{font-size:16px;color:#374151}img{width:100%;height:auto}
+.note{background:#fff7ed;border-left:4px solid #d35400;padding:12px 16px;font-size:14px;line-height:1.7}
+</style></head><body><header><h1>文本 AI 检测 / 去 AI 特征攻防实验 · 对比图表</h1>
+<p>全部图表由 <code>src/make_charts.py</code> 依据 <code>results/</code> 下真实实验数据生成，可一键复现。</p></header>
+<div class="note"><b>解读边界：</b>本实验以词级 n-gram 代理语言模型同时承担「生成」与「评分」，
+属于对检测器最有利的白盒上界设定；绝对数值不可外推到商用大模型。图表仅用于呈现
+「统计指纹 vs 改写攻击」的交互机制。</div>
+<section><h2>1. E1 基线：白盒上界设定下各检测器几乎满分，burstiness 明显偏弱</h2><img src="fig1_baseline.png" alt="E1 基线：白盒上界设定下各检测器几乎满分，burstiness 明显偏弱"></section>
+<section><h2>2. E2 核心对照：10 种规避手段 × 8 个检测器的召回热力图</h2><img src="fig2_attack_heatmap.png" alt="E2 核心对照：10 种规避手段 × 8 个检测器的召回热力图"></section>
+<section><h2>3. E2 递归改写的单调削弱效应</h2><img src="fig3_recursive.png" alt="E2 递归改写的单调削弱效应"></section>
+<section><h2>4. E3 水印 z 值与检出率衰减</h2><img src="fig4_watermark.png" alt="E3 水印 z 值与检出率衰减"></section>
+<section><h2>5. E3 伪造水印导致人类文本误报</h2><img src="fig5_spoofing.png" alt="E3 伪造水印导致人类文本误报"></section>
+<section><h2>6. E2 绕过有效性与文本改动代价</h2><img src="fig6_tradeoff.png" alt="E2 绕过有效性与文本改动代价"></section>
+<section><h2>7. E4 人类文本复杂度分层的误报差异</h2><img src="fig7_bias.png" alt="E4 人类文本复杂度分层的误报差异"></section>
+<section><h2>8. E2 分数分布漂移</h2><img src="fig8_distributions.png" alt="E2 分数分布漂移"></section>
+<section><h2>9. E5 换解码配置后的检测器召回漂移</h2><img src="fig9_decoding.png" alt="E5 换解码配置后的检测器召回漂移"></section></body></html>

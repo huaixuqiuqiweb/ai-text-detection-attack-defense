@@ -1,0 +1,357 @@
+{
+  "configs": [
+    {
+      "name": "D1_T0.7_k40",
+      "temperature": 0.7,
+      "topk": 40,
+      "desc": "低温 0.7 / top-k 40（最规整）"
+    },
+    {
+      "name": "D2_T0.9_k40",
+      "temperature": 0.9,
+      "topk": 40,
+      "desc": "基线 0.9 / top-k 40（与 E1 同源）"
+    },
+    {
+      "name": "D3_T1.2_k40",
+      "temperature": 1.2,
+      "topk": 40,
+      "desc": "高温 1.2 / top-k 40（更像人）"
+    },
+    {
+      "name": "D4_T0.9_k10",
+      "temperature": 0.9,
+      "topk": 10,
+      "desc": "窄采样 0.9 / top-k 10"
+    },
+    {
+      "name": "D5_T0.9_k0",
+      "temperature": 0.9,
+      "topk": 0,
+      "desc": "全词表采样 0.9 / 无截断"
+    }
+  ],
+  "policy": "方向/阈值沿用 E1，不重校准；人类参考组固定为同一批 80 条",
+  "summary": [
+    {
+      "config": "D1_T0.7_k40",
+      "config_desc": "低温 0.7 / top-k 40（最规整）",
+      "detector": "gltr_top10",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": 0.7174
+    },
+    {
+      "config": "D1_T0.7_k40",
+      "config_desc": "低温 0.7 / top-k 40（最规整）",
+      "detector": "logrank",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": -1.8116
+    },
+    {
+      "config": "D1_T0.7_k40",
+      "config_desc": "低温 0.7 / top-k 40（最规整）",
+      "detector": "perplexity",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": -4.3995
+    },
+    {
+      "config": "D1_T0.7_k40",
+      "config_desc": "低温 0.7 / top-k 40（最规整）",
+      "detector": "burstiness",
+      "auroc": 0.5473,
+      "tpr_at_fixed_5pct_thr": 0.0333,
+      "mean_ai_score": -0.3122
+    },
+    {
+      "config": "D1_T0.7_k40",
+      "config_desc": "低温 0.7 / top-k 40（最规整）",
+      "detector": "detectgpt",
+      "auroc": 0.9927,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": 7.4395
+    },
+    {
+      "config": "D1_T0.7_k40",
+      "config_desc": "低温 0.7 / top-k 40（最规整）",
+      "detector": "fast_detectgpt",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": 21.5803
+    },
+    {
+      "config": "D1_T0.7_k40",
+      "config_desc": "低温 0.7 / top-k 40（最规整）",
+      "detector": "binoculars",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": -0.6015
+    },
+    {
+      "config": "D1_T0.7_k40",
+      "config_desc": "低温 0.7 / top-k 40（最规整）",
+      "detector": "supervised",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": 6.0927
+    },
+    {
+      "config": "D2_T0.9_k40",
+      "config_desc": "基线 0.9 / top-k 40（与 E1 同源）",
+      "detector": "gltr_top10",
+      "auroc": 0.9982,
+      "tpr_at_fixed_5pct_thr": 0.9833,
+      "mean_ai_score": 0.6056
+    },
+    {
+      "config": "D2_T0.9_k40",
+      "config_desc": "基线 0.9 / top-k 40（与 E1 同源）",
+      "detector": "logrank",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": -2.0917
+    },
+    {
+      "config": "D2_T0.9_k40",
+      "config_desc": "基线 0.9 / top-k 40（与 E1 同源）",
+      "detector": "perplexity",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": -4.6052
+    },
+    {
+      "config": "D2_T0.9_k40",
+      "config_desc": "基线 0.9 / top-k 40（与 E1 同源）",
+      "detector": "burstiness",
+      "auroc": 0.5942,
+      "tpr_at_fixed_5pct_thr": 0.0333,
+      "mean_ai_score": -0.2887
+    },
+    {
+      "config": "D2_T0.9_k40",
+      "config_desc": "基线 0.9 / top-k 40（与 E1 同源）",
+      "detector": "detectgpt",
+      "auroc": 0.9873,
+      "tpr_at_fixed_5pct_thr": 0.9833,
+      "mean_ai_score": 5.7574
+    },
+    {
+      "config": "D2_T0.9_k40",
+      "config_desc": "基线 0.9 / top-k 40（与 E1 同源）",
+      "detector": "fast_detectgpt",
+      "auroc": 0.9923,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": 18.5665
+    },
+    {
+      "config": "D2_T0.9_k40",
+      "config_desc": "基线 0.9 / top-k 40（与 E1 同源）",
+      "detector": "binoculars",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": -0.627
+    },
+    {
+      "config": "D2_T0.9_k40",
+      "config_desc": "基线 0.9 / top-k 40（与 E1 同源）",
+      "detector": "supervised",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": 4.9397
+    },
+    {
+      "config": "D3_T1.2_k40",
+      "config_desc": "高温 1.2 / top-k 40（更像人）",
+      "detector": "gltr_top10",
+      "auroc": 0.8806,
+      "tpr_at_fixed_5pct_thr": 0.3833,
+      "mean_ai_score": 0.5016
+    },
+    {
+      "config": "D3_T1.2_k40",
+      "config_desc": "高温 1.2 / top-k 40（更像人）",
+      "detector": "logrank",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": -2.327
+    },
+    {
+      "config": "D3_T1.2_k40",
+      "config_desc": "高温 1.2 / top-k 40（更像人）",
+      "detector": "perplexity",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": -4.7853
+    },
+    {
+      "config": "D3_T1.2_k40",
+      "config_desc": "高温 1.2 / top-k 40（更像人）",
+      "detector": "burstiness",
+      "auroc": 0.6615,
+      "tpr_at_fixed_5pct_thr": 0.05,
+      "mean_ai_score": -0.2524
+    },
+    {
+      "config": "D3_T1.2_k40",
+      "config_desc": "高温 1.2 / top-k 40（更像人）",
+      "detector": "detectgpt",
+      "auroc": 0.9683,
+      "tpr_at_fixed_5pct_thr": 0.8833,
+      "mean_ai_score": 3.0083
+    },
+    {
+      "config": "D3_T1.2_k40",
+      "config_desc": "高温 1.2 / top-k 40（更像人）",
+      "detector": "fast_detectgpt",
+      "auroc": 0.9523,
+      "tpr_at_fixed_5pct_thr": 0.7333,
+      "mean_ai_score": 16.4471
+    },
+    {
+      "config": "D3_T1.2_k40",
+      "config_desc": "高温 1.2 / top-k 40（更像人）",
+      "detector": "binoculars",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": -0.6491
+    },
+    {
+      "config": "D3_T1.2_k40",
+      "config_desc": "高温 1.2 / top-k 40（更像人）",
+      "detector": "supervised",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": 3.9494
+    },
+    {
+      "config": "D4_T0.9_k10",
+      "config_desc": "窄采样 0.9 / top-k 10",
+      "detector": "gltr_top10",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": 0.9588
+    },
+    {
+      "config": "D4_T0.9_k10",
+      "config_desc": "窄采样 0.9 / top-k 10",
+      "detector": "logrank",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": -1.4812
+    },
+    {
+      "config": "D4_T0.9_k10",
+      "config_desc": "窄采样 0.9 / top-k 10",
+      "detector": "perplexity",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": -4.1278
+    },
+    {
+      "config": "D4_T0.9_k10",
+      "config_desc": "窄采样 0.9 / top-k 10",
+      "detector": "burstiness",
+      "auroc": 0.6052,
+      "tpr_at_fixed_5pct_thr": 0.0167,
+      "mean_ai_score": -0.2811
+    },
+    {
+      "config": "D4_T0.9_k10",
+      "config_desc": "窄采样 0.9 / top-k 10",
+      "detector": "detectgpt",
+      "auroc": 0.9967,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": 8.5172
+    },
+    {
+      "config": "D4_T0.9_k10",
+      "config_desc": "窄采样 0.9 / top-k 10",
+      "detector": "fast_detectgpt",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": 24.2495
+    },
+    {
+      "config": "D4_T0.9_k10",
+      "config_desc": "窄采样 0.9 / top-k 10",
+      "detector": "binoculars",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": -0.5686
+    },
+    {
+      "config": "D4_T0.9_k10",
+      "config_desc": "窄采样 0.9 / top-k 10",
+      "detector": "supervised",
+      "auroc": 1.0,
+      "tpr_at_fixed_5pct_thr": 1.0,
+      "mean_ai_score": 8.9575
+    },
+    {
+      "config": "D5_T0.9_k0",
+      "config_desc": "全词表采样 0.9 / 无截断",
+      "detector": "gltr_top10",
+      "auroc": 0.015,
+      "tpr_at_fixed_5pct_thr": 0.0,
+      "mean_ai_score": 0.2991
+    },
+    {
+      "config": "D5_T0.9_k0",
+      "config_desc": "全词表采样 0.9 / 无截断",
+      "detector": "logrank",
+      "auroc": 0.0,
+      "tpr_at_fixed_5pct_thr": 0.0,
+      "mean_ai_score": -4.2109
+    },
+    {
+      "config": "D5_T0.9_k0",
+      "config_desc": "全词表采样 0.9 / 无截断",
+      "detector": "perplexity",
+      "auroc": 0.0035,
+      "tpr_at_fixed_5pct_thr": 0.0,
+      "mean_ai_score": -6.2891
+    },
+    {
+      "config": "D5_T0.9_k0",
+      "config_desc": "全词表采样 0.9 / 无截断",
+      "detector": "burstiness",
+      "auroc": 0.3185,
+      "tpr_at_fixed_5pct_thr": 0.0167,
+      "mean_ai_score": -0.4569
+    },
+    {
+      "config": "D5_T0.9_k0",
+      "config_desc": "全词表采样 0.9 / 无截断",
+      "detector": "detectgpt",
+      "auroc": 0.0594,
+      "tpr_at_fixed_5pct_thr": 0.0,
+      "mean_ai_score": -4.731
+    },
+    {
+      "config": "D5_T0.9_k0",
+      "config_desc": "全词表采样 0.9 / 无截断",
+      "detector": "fast_detectgpt",
+      "auroc": 0.0,
+      "tpr_at_fixed_5pct_thr": 0.0,
+      "mean_ai_score": 3.0069
+    },
+    {
+      "config": "D5_T0.9_k0",
+      "config_desc": "全词表采样 0.9 / 无截断",
+      "detector": "binoculars",
+      "auroc": 0.0,
+      "tpr_at_fixed_5pct_thr": 0.0,
+      "mean_ai_score": -0.8788
+    },
+    {
+      "config": "D5_T0.9_k0",
+      "config_desc": "全词表采样 0.9 / 无截断",
+      "detector": "supervised",
+      "auroc": 0.1092,
+      "tpr_at_fixed_5pct_thr": 0.0,
+      "mean_ai_score": -6.5645
+    }
+  ]
+}

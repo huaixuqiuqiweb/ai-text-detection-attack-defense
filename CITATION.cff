@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below."
+title: "文本 AI 检测、去 AI 特征攻防研究：可复现实验与教师端多模态研判流程"
+type: dataset
+authors:
+  - name: "文本 AI 检测、去 AI 特征攻防研究 项目组"
+date-released: 2026-12-29
+license: MIT
+repository-code: "https://github.com/huaixuqiuqiweb/ai-text-detection-attack-defense"
+abstract: >-
+  原理级复现 8 类开源 AI 文本检测器与 KGW 水印，构建分层样本集，开展 E1–E5
+  对照实验（基线检测、10 种规避改写、水印擦除与伪造、误报群体分层、多解码配置），
+  落盘全量 CSV/JSON 与 9 张对比图；并给出缺陷与伦理分析、写作质量辅助工具，
+  以及不以检测结果直接认定作弊的教师端多模态研判流程设计。
+keywords:
+  - AI-generated text detection
+  - watermark
+  - paraphrase attack
+  - false positive
+  - academic integrity
+  - reproducible experiment

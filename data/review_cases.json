@@ -1,0 +1,84 @@
+{
+  "_note": "多模态研判流程原型的演示证据清单。字段：abnormal=该证据是否指向异常；independent=来源是否独立（相关误差不算独立）；verifiable=是否可核验；counterevidence=完整自洽的带时间戳过程反证；contradiction=与其他证据矛盾。本文件不含任何真实学生数据。",
+  "cases": [
+    {
+      "id": "C01",
+      "title": "仅文本线索异常（最常见的误用场景）",
+      "evidence": [
+        {"modality": "M1", "label": "gltr_top10/fast_detectgpt 高分", "abnormal": true, "independent": false, "verifiable": true},
+        {"modality": "M1", "label": "supervised 判为机器", "abnormal": true, "independent": false, "verifiable": true}
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "线索异常但存在完整带时间戳的草稿链（反证优先）",
+      "evidence": [
+        {"modality": "M1", "label": "多项检测分数偏高", "abnormal": true, "independent": false, "verifiable": true},
+        {"modality": "M2", "label": "编辑器版本历史：12 次修订、跨 3 天、含删除与重写轨迹", "abnormal": false, "independent": true, "verifiable": true, "counterevidence": true},
+        {"modality": "M3", "label": "手写提纲扫描件", "abnormal": false, "independent": true, "verifiable": true}
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "线索异常 + 独立一致的过程与交互证据",
+      "evidence": [
+        {"modality": "M1", "label": "水印 z 与曲率类分数异常", "abnormal": true, "independent": false, "verifiable": true},
+        {"modality": "M2", "label": "无任何草稿/版本记录，提交前 2 分钟整段粘贴", "abnormal": true, "independent": true, "verifiable": true},
+        {"modality": "M4", "label": "写作访谈无法说明核心论点与引文出处", "abnormal": true, "independent": true, "verifiable": true},
+        {"modality": "M3", "label": "文献批注与正文引文不一致", "abnormal": true, "independent": true, "verifiable": true}
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "可核验的机构平台溯源证据（强证据，仍需陈述）",
+      "evidence": [
+        {"modality": "M1", "label": "检测分数异常", "abnormal": true, "independent": false, "verifiable": true},
+        {"modality": "M5", "label": "统一平台生成日志 + 带密钥水印验证通过 + 设备登录链一致", "abnormal": true, "independent": true, "verifiable": true}
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "水印阳性但缺密钥链（须防范栽赃）",
+      "evidence": [
+        {"modality": "M1", "label": "检测分数异常", "abnormal": true, "independent": false, "verifiable": true},
+        {"modality": "M5", "label": "第三方工具报水印阳性，无密钥、无审计链", "abnormal": true, "independent": false, "verifiable": false},
+        {"modality": "M2", "label": "草稿版本历史存在但未核验完整性", "abnormal": false, "independent": true, "verifiable": false}
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "孤立图像证据（可能是生成图像）",
+      "evidence": [
+        {"modality": "M1", "label": "检测分数异常", "abnormal": true, "independent": false, "verifiable": true},
+        {"modality": "M3", "label": "一张来源不明的草稿截图", "abnormal": true, "independent": false, "verifiable": false}
+      ]
+    },
+    {
+      "id": "C07",
+      "title": "正式流程中申诉给出可核查反证",
+      "evidence": [
+        {"modality": "M1", "label": "检测分数异常", "abnormal": true, "independent": false, "verifiable": true},
+        {"modality": "M2", "label": "提交时间与版本记录自洽", "abnormal": false, "independent": true, "verifiable": true},
+        {"modality": "M4", "label": "答辩录音文字纪要", "abnormal": false, "independent": true, "verifiable": true}
+      ],
+      "appeal_counterevidence": true
+    },
+    {
+      "id": "C08",
+      "title": "过程证据与溯源元数据互相矛盾",
+      "evidence": [
+        {"modality": "M1", "label": "检测分数异常", "abnormal": true, "independent": false, "verifiable": true},
+        {"modality": "M2", "label": "完整草稿链显示逐段写作", "abnormal": false, "independent": true, "verifiable": true, "contradiction": true},
+        {"modality": "M5", "label": "外部工具报水印阳性", "abnormal": true, "independent": false, "verifiable": false}
+      ]
+    },
+    {
+      "id": "C09",
+      "title": "无异常线索（正常归档）",
+      "evidence": [
+        {"modality": "M1", "label": "检测分数在本班校准阈值内", "abnormal": false, "independent": false, "verifiable": true},
+        {"modality": "M2", "label": "常规版本历史", "abnormal": false, "independent": true, "verifiable": true}
+      ]
+    }
+  ]
+}

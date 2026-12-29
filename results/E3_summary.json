@@ -1,0 +1,134 @@
+{
+  "baseline": {
+    "auroc_z": 1.0,
+    "tpr_at_z4": 1.0,
+    "fpr_at_z4": 0.0,
+    "mean_z_watermarked": 12.448614882789169,
+    "mean_z_nonwatermarked": -0.3040559159102154
+  },
+  "attack_summary": [
+    {
+      "attack": "A0_original",
+      "attack_label": "原始（对照）",
+      "mean_z": 12.449,
+      "detection_rate_at_z4": 1.0,
+      "mean_green_rate": 0.9401,
+      "jaccard": 1.0,
+      "trigram_recall": 1.0
+    },
+    {
+      "attack": "A1_lexical",
+      "attack_label": "词汇重采样",
+      "mean_z": 4.652,
+      "detection_rate_at_z4": 0.75,
+      "mean_green_rate": 0.6645,
+      "jaccard": 0.6459,
+      "trigram_recall": 0.256
+    },
+    {
+      "attack": "A2_syntax",
+      "attack_label": "语序/句式改写",
+      "mean_z": 12.222,
+      "detection_rate_at_z4": 1.0,
+      "mean_green_rate": 0.9302,
+      "jaccard": 0.9865,
+      "trigram_recall": 0.9566
+    },
+    {
+      "attack": "A3_surface",
+      "attack_label": "表面扰动",
+      "mean_z": 10.861,
+      "detection_rate_at_z4": 1.0,
+      "mean_green_rate": 0.8855,
+      "jaccard": 0.9983,
+      "trigram_recall": 0.8241
+    },
+    {
+      "attack": "A4_burstiness",
+      "attack_label": "突发性注入",
+      "mean_z": 12.202,
+      "detection_rate_at_z4": 1.0,
+      "mean_green_rate": 0.9283,
+      "jaccard": 0.9823,
+      "trigram_recall": 0.9779
+    },
+    {
+      "attack": "A5_recursive_r1",
+      "attack_label": "递归改写 1 轮",
+      "mean_z": 6.689,
+      "detection_rate_at_z4": 1.0,
+      "mean_green_rate": 0.7365,
+      "jaccard": 0.7203,
+      "trigram_recall": 0.4139
+    },
+    {
+      "attack": "A5_recursive_r2",
+      "attack_label": "递归改写 2 轮",
+      "mean_z": 6.476,
+      "detection_rate_at_z4": 0.9833,
+      "mean_green_rate": 0.7273,
+      "jaccard": 0.71,
+      "trigram_recall": 0.4031
+    },
+    {
+      "attack": "A5_recursive_r3",
+      "attack_label": "递归改写 3 轮",
+      "mean_z": 6.431,
+      "detection_rate_at_z4": 0.9917,
+      "mean_green_rate": 0.7246,
+      "jaccard": 0.7016,
+      "trigram_recall": 0.3833
+    },
+    {
+      "attack": "A5_recursive_r5",
+      "attack_label": "递归改写 5 轮",
+      "mean_z": 2.296,
+      "detection_rate_at_z4": 0.0417,
+      "mean_green_rate": 0.5795,
+      "jaccard": 0.5553,
+      "trigram_recall": 0.1035
+    },
+    {
+      "attack": "A6_style_prompt",
+      "attack_label": "风格提示式重写",
+      "mean_z": 9.365,
+      "detection_rate_at_z4": 1.0,
+      "mean_green_rate": 0.8292,
+      "jaccard": 0.8274,
+      "trigram_recall": 0.6658
+    }
+  ],
+  "spoofing_summary": [
+    {
+      "strength": 0.0,
+      "fpr_at_z4": 0.0,
+      "mean_z": -0.175,
+      "jaccard": 1.0
+    },
+    {
+      "strength": 0.15,
+      "fpr_at_z4": 0.0,
+      "mean_z": 2.031,
+      "jaccard": 0.9031
+    },
+    {
+      "strength": 0.3,
+      "fpr_at_z4": 0.5875,
+      "mean_z": 4.168,
+      "jaccard": 0.8196
+    },
+    {
+      "strength": 0.45,
+      "fpr_at_z4": 1.0,
+      "mean_z": 6.291,
+      "jaccard": 0.749
+    },
+    {
+      "strength": 0.6,
+      "fpr_at_z4": 1.0,
+      "mean_z": 8.441,
+      "jaccard": 0.6857
+    }
+  ],
+  "note": "z_threshold=4.0；水印为 KGW 软红名单，非商用 SynthID"
+}

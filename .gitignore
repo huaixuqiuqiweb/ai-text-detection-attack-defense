@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# 本机 / IDE / 会话数据（不进入开源仓库）
+.workbuddy/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 打包产物
+dist/
+*.zip
+!LICENSE
+
+# 大体积中间缓存（保留 results/ 下全部对照数据与图表）
+*.tmp
+*.cache

@@ -1,0 +1,42 @@
+MIT License (code) / CC BY 4.0 (docs, figures, data)
+
+Copyright (c) 2026 文本 AI 检测、去 AI 特征攻防研究 项目组
+
+--- Code (src/*.py) -------------------------------------------------------
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+--- Documentation, figures and generated data -----------------------------
+docs/*.md, results/figures/*, results/*.csv, results/*.json, data/samples.json,
+data/review_cases.json are licensed under Creative Commons Attribution 4.0
+International (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+Attribution: cite this repository and docs/05_参考文献.md.
+
+--- Third-party corpus ----------------------------------------------------
+data/corpus/*.txt are Project Gutenberg public-domain texts (Pride and
+Prejudice / The Voyage of the Beagle / Adventures of Tom Sawyer), included
+only for reproducibility. They are public domain in their source jurisdiction;
+consult the Gutenberg license before any redistribution outside this archive.
+
+--- Ethical use -----------------------------------------------------------
+This repository documents detection weaknesses and defensive assessment
+design. It does NOT provide detection-evasion tooling: src/humanizer.py is a
+writing-quality and AI-use-disclosure assistant, and src/attacks.py exists
+solely as a controlled experiment harness on synthetic/generated text. Do not
+use any detector score or watermark result as sole evidence of academic
+misconduct (see docs/03 and docs/06).
