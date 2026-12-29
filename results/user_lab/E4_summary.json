@@ -1,0 +1,30 @@
+{
+  "split_median_diversity": 0.86,
+  "strata": {
+    "低复杂度(类受限表达)": {
+      "n": 7,
+      "mean_diversity": 0.8257,
+      "gltr_top10": 0.1429,
+      "logrank": 0.1429,
+      "perplexity": 0.0,
+      "burstiness": 0.0,
+      "detectgpt": 0.0,
+      "fast_detectgpt": 0.0,
+      "binoculars": 0.1429,
+      "supervised": 0.1429
+    },
+    "高复杂度": {
+      "n": 4,
+      "mean_diversity": 0.9,
+      "gltr_top10": 0.0,
+      "logrank": 0.0,
+      "perplexity": 0.25,
+      "burstiness": 0.25,
+      "detectgpt": 0.25,
+      "fast_detectgpt": 0.25,
+      "binoculars": 0.0,
+      "supervised": 0.0
+    }
+  },
+  "note": "分层变量为词汇多样性(type/token)，阈值沿用 E1 的 5%FPR 校准；中文演示样本仅作定性对照，不纳入统计推断"
+}

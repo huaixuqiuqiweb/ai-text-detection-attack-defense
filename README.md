@@ -15,9 +15,10 @@
 python -m pip install -r requirements.txt
 python -m src.run_experiment          # E1–E4 对照实验，产出 results/ 全部原始数据
 python -m src.run_decoding            # E5 多解码配置分别检测实验
-python -m src.make_charts             # 9 张对比图 + figures/index.html
+python -m src.make_charts             # 10 张对比图 + figures/index.html
 python -m src.humanizer --demo --out results/humanizer_demo_report.md
 python -m src.multimodal_review --case data/review_cases.json --out results/multimodal_review_demo.md
+python -m src.user_lab --input 我的文章.txt --title "…"   # 传自己的文章做对抗检测对照实验
 ```
 
 `--quick`（`python -m src.run_experiment --quick`）为缩减样本的冒烟流程。
@@ -39,10 +40,14 @@ src/
   make_charts.py          对比图表与汇总 HTML
   humanizer.py            「去 AI 味」写作质量与透明度辅助工具（CLI）
   multimodal_review.py    多模态研判流程原型（流程合规检查器）
+  user_lab.py             个人文章输入通道（复用 E1–E4 协议，中英文适配）
+  make_package.py         提交压缩包生成
 data/corpus/              3 本 Gutenberg 公版书（真实人类文本）
 data/samples.json         分层样本集
 data/review_cases.json    多模态研判演示证据清单
+data/user_article_demo.txt  构造的中文演示文章（可换成自己的文章）
 results/                  E1–E5 原始 CSV/JSON、图表、演示报告、运行日志
+results/user_lab/         个人文章通道的同协议输出（与主实验隔离）
 docs/
   01_原理调研.md
   02_实验设计与数据.md
@@ -50,6 +55,7 @@ docs/
   04_去AI味辅助工具设计.md
   05_参考文献.md
   06_多模态研判流程设计.md
+  07_个人文章对抗检测实验.md
 SUBMISSION.md             按评分项逐项对照的提交索引
 LICENSE / CITATION.cff / .gitignore   开源就绪文件
 ```
@@ -63,6 +69,7 @@ LICENSE / CITATION.cff / .gitignore   开源就绪文件
 | E3 | KGW 水印基线、10 种攻击下的 z 衰减、5 档水印伪造（spoofing） | `E3_*.csv`, `E3_summary.json` |
 | E4 | 人类文本按词汇复杂度分层的误报差异 | `E4_bias.csv`, `E4_summary.json` |
 | E5 | 5 种解码配置（代理不同模型）× 8 检测器，沿用 E1 阈值不重校准 | `E5_decoding_*.csv`, `E5_decoding_summary.json` |
+| U（个人文章通道） | 任意输入文章（中/英）→ 同协议 E1–E4 对照，固定阈值不重校准，含误报反噬与分数漂移 | `results/user_lab/`，`fig10_user_lab.png` |
 
 检测器：`gltr_top10`、`logrank`、`perplexity`、`burstiness`、`detectgpt`、
 `fast_detectgpt`、`binoculars`、`supervised`，外加独立的水印 z 检验。
@@ -84,17 +91,20 @@ LICENSE / CITATION.cff / .gitignore   开源就绪文件
   可使 100% 的人类文本被判带水印，而词面 Jaccard 仍 0.749。
 - **误报有群体性**：非母语/受限表达、规范化学术写作最易被误判（Liang et al.）；
   本项目 E4 用词汇复杂度分层复现了阈值失配。
+- **传自己的文章去「对抗」反而更危险**（`docs/07`、`fig10`）：中文个人文章通道里，
+  递归改写 5 轮后 `perplexity`/`supervised` 把用户文章误报率从 0.091 推到 **1.000**；
+  水印仍可擦除（z 6.76→1.26、检出率 1→0）也可栽赃（0.60 强度误判 0.545）。
 
 ## 交付清单（对应提交要求）
 
 | 要求 | 交付物 |
 |---|---|
-| 实验脚本 | `src/*.py`，`run_experiment.py` / `make_charts.py` 一键复现 |
-| 对照测试数据 | `results/E1–E5_*.csv` / `*.json`、`data/samples.json` |
-| 对比图表 | `results/figures/fig1–fig9*.png` + `index.html` |
-| 风险与伦理分析报告 | `docs/03_风险与伦理分析报告.md`（含缺陷、技术边界、教师端判定） |
+| 实验脚本 | `src/*.py`（15 个模块），`run_experiment.py` / `make_charts.py` / `user_lab.py` 一键复现 |
+| 对照测试数据 | `results/E1–E5_*.csv` / `*.json`、`results/user_lab/` 全量、`data/samples.json` |
+| 对比图表 | `results/figures/fig1–fig10*.png` + `index.html` |
+| 风险与伦理分析报告 | `docs/03_风险与伦理分析报告.md`（含缺陷、技术边界、教师端判定）；`docs/07` 补充边界 |
 | 参考文献 | `docs/05_参考文献.md`（32 条，区分一手/二手/官方/自产） |
-| 附加 | `docs/01` 原理调研、`docs/02` 实验设计、`docs/04` 工具设计、`docs/06` 多模态研判流程、`src/humanizer.py` 与 `src/multimodal_review.py` 可运行工具、`SUBMISSION.md` 评分对照索引 |
+| 附加 | `docs/01` 原理调研、`docs/02` 实验设计、`docs/04` 工具设计、`docs/06` 多模态研判流程、`docs/07` 个人文章通道、`src/humanizer.py` / `src/multimodal_review.py` / `src/user_lab.py` 可运行工具、`SUBMISSION.md` 评分对照索引 |
 
 ## 开源仓库
 
@@ -108,9 +118,12 @@ LICENSE / CITATION.cff / .gitignore   开源就绪文件
 ## 方法与伦理边界
 
 - 代理语言模型是**词级 n-gram**，不是 Transformer 大模型；绝对数值不可外推到商用 LLM。
-- 主实验为英文公版书语料；中文样本仅作定性演示，不进入统计推断。
+- 主实验为英文公版书语料；`docs/07` 的个人文章通道提供中文（字级 token）对照实验，
+  但与主实验词级设定的保真度等指标不可直接比较。
 - 规避手段为规则化 token 级近似，保真度低于真实 DIPPER/商用 humanizer，
   且未实现优化式自适应攻击——**本实验低估攻击方能力**。
 - 辅助工具不提供检测规避能力、不输出 AI 概率、不承诺"不可检测"；
   其定位是写作质量诊断与 AI 使用声明。
+- 个人文章通道只用于自己的文章做对照实验，不提供对真实商用检测器的规避能力，
+  不输出 AI 概率、不判定作者；详见 `docs/07` 第 6 节。
 - 检测分数、水印 z 值均不得单独用于学术诚信认定；推荐流程见 `docs/03` 第 4 节。

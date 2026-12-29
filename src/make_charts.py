@@ -222,6 +222,77 @@ def fig9():
     fig.tight_layout(); fig.savefig(FIG / "fig9_decoding.png"); plt.close(fig)
 
 
+def fig10():
+    """个人文章输入通道：自己的文章经改写后对各检测器的影响 + 水印双向失效。"""
+    d = P["results"] / "user_lab"
+    s = pd.read_csv(d / "E2_summary.csv", encoding="utf-8-sig")
+    e3 = json.load(open(d / "E3_summary.json", encoding="utf-8"))
+    attacks = list(dict.fromkeys(s["attack"]))
+    labels = [ATTACK_CN.get(a, a) for a in attacks]
+    fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+
+    # (a) 用户文章误报率热力图
+    ax = axes[0][0]
+    mat = np.array([[float(s[(s.attack == a) & (s.detector == dd)]["fpr_human_same_attack"].iloc[0])
+                     for dd in ORDER] for a in attacks])
+    im = ax.imshow(mat, cmap="Reds", vmin=0, vmax=1, aspect="auto")
+    ax.set_xticks(range(len(ORDER))); ax.set_xticklabels([DET_CN[x] for x in ORDER],
+                                                        rotation=45, ha="right", fontsize=8)
+    ax.set_yticks(range(len(attacks))); ax.set_yticklabels(labels, fontsize=8)
+    for i in range(len(attacks)):
+        for j in range(len(ORDER)):
+            ax.text(j, i, f"{mat[i, j]:.2f}", ha="center", va="center", fontsize=6.5,
+                    color="white" if mat[i, j] > 0.6 else "#374151")
+    ax.set_title("(a) 自己的文章经改写后的误报率（固定 5%FPR 阈值，不重校准）", fontsize=11)
+    fig.colorbar(im, ax=ax, fraction=0.046)
+
+    # (b) 递归轮次 → 误报反噬
+    ax = axes[0][1]
+    seq = ["A0_original", "A5_recursive_r1", "A5_recursive_r2", "A5_recursive_r3", "A5_recursive_r5"]
+    for dd in ["gltr_top10", "perplexity", "fast_detectgpt", "supervised"]:
+        v = [float(s[(s.attack == a) & (s.detector == dd)]["fpr_human_same_attack"].iloc[0]) for a in seq]
+        ax.plot(range(len(seq)), v, "o-", label=DET_CN[dd], linewidth=1.8, markersize=5)
+    ax.set_xticks(range(len(seq))); ax.set_xticklabels(["原始", "1 轮", "2 轮", "3 轮", "5 轮"])
+    ax.set_ylabel("用户文章误报率"); ax.set_ylim(-0.05, 1.05)
+    ax.set_title("(b) 越改越像机器：递归改写的误报反噬", fontsize=11)
+    ax.legend(fontsize=8); ax.grid(**GRID)
+
+    # (c) 水印 z 衰减
+    ax = axes[1][0]
+    z = [r["mean_z"] for r in e3["attack_summary"]]
+    ax.bar(range(len(z)), z, color=[C_WM if x > 4 else "#aab7c4" for x in z])
+    ax.axhline(4.0, color=C_ACC, linestyle="--", linewidth=1.2, label="z=4 判定线")
+    ax.set_xticks(range(len(z)))
+    ax.set_xticklabels([ATTACK_CN.get(r["attack"], r["attack"]) for r in e3["attack_summary"]],
+                       rotation=45, ha="right", fontsize=7.5)
+    ax.set_ylabel("平均 z"); ax.set_title("(c) 水印被改写擦除：递归 5 轮后 z 跌破判定线", fontsize=11)
+    ax.legend(fontsize=8); ax.grid(axis="y", **GRID)
+
+    # (d) 水印栽赃
+    ax = axes[1][1]
+    sp = e3["spoofing_summary"]
+    ax.plot([r["strength"] for r in sp], [r["fpr_at_z4"] for r in sp],
+            "o-", color=C_AI, linewidth=2, label="用户文章被判带水印")
+    ax.plot([r["strength"] for r in sp], [r["jaccard"] for r in sp],
+            "s--", color=C_HUMAN, linewidth=1.6, label="字集合 Jaccard（改动不大）")
+    ax.set_xlabel("染绿强度"); ax.set_ylim(-0.05, 1.05); ax.grid(**GRID)
+    ax.set_title("(d) 水印也可被栽赃：改动不大却能被判带水印", fontsize=11)
+    ax.legend(fontsize=8)
+
+    fig.suptitle("个人文章通道（中文，字级 token）：改写对抗检测的代价与水印双向失效", fontsize=13)
+    fig.tight_layout(rect=[0, 0, 1, 0.96])
+    fig.savefig(FIG / "fig10_user_lab.png"); plt.close(fig)
+
+
+ATTACK_CN = {
+    "A0_original": "原始", "A1_lexical": "词汇重采样", "A2_syntax": "语序改写",
+    "A3_surface": "表面扰动", "A4_burstiness": "突发性注入",
+    "A5_recursive_r1": "递归1轮", "A5_recursive_r2": "递归2轮",
+    "A5_recursive_r3": "递归3轮", "A5_recursive_r5": "递归5轮",
+    "A6_style_prompt": "风格提示",
+}
+
+
 def make_html():
     items = [
         ("fig1_baseline.png", "E1 基线：白盒上界设定下各检测器几乎满分，burstiness 明显偏弱"),
@@ -233,6 +304,7 @@ def make_html():
         ("fig7_bias.png", "E4 人类文本复杂度分层的误报差异"),
         ("fig8_distributions.png", "E2 分数分布漂移"),
         ("fig9_decoding.png", "E5 换解码配置后的检测器召回漂移"),
+        ("fig10_user_lab.png", "个人文章通道：改写对抗检测的误报反噬与水印双向失效"),
     ]
     cards = "\n".join(
         f'<section><h2>{i}. {title}</h2><img src="{fn}" alt="{title}"></section>'
@@ -255,7 +327,7 @@ box-shadow:0 1px 3px rgba(0,0,0,.05)}}h2{{font-size:16px;color:#374151}}img{{wid
 
 def main():
     e1, e2, df, e3, e4 = _load()
-    for fn in [fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9]:
+    for fn in [fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9, fig10]:
         try:
             fn(e1) if fn is fig1 else \
             fn(df) if fn in (fig2, fig3, fig6) else \

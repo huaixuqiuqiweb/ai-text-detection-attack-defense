@@ -25,6 +25,23 @@ COLLOQUIAL = ["i mean", "to be honest", "well", "actually", "sort of", "you know
 CONNECTORS = ["therefore", "moreover", "furthermore", "in addition", "additionally",
               "overall", "in conclusion", "first", "second", "third"]
 
+# 插入词表可配置：默认与上文一致（主实验行为不变）；个人文章通道（中文字级 token）
+# 会换成从该文章词表内挑选的 token，避免插入 OOV 造成假象。
+LEXICON = {"discourse": DISCOURSE, "colloquial": COLLOQUIAL, "connectors": CONNECTORS}
+
+
+def set_lexicon(discourse=None, colloquial=None, connectors=None) -> None:
+    if discourse is not None:
+        LEXICON["discourse"] = list(discourse)
+    if colloquial is not None:
+        LEXICON["colloquial"] = list(colloquial)
+    if connectors is not None:
+        LEXICON["connectors"] = list(connectors)
+
+
+def reset_lexicon() -> None:
+    set_lexicon(DISCOURSE, COLLOQUIAL, CONNECTORS)
+
 
 def _hist(lm: NGramLM, toks: list[str]):
     return [1] * lm.order + lm.encode(toks)
@@ -81,7 +98,7 @@ def a2_syntax(toks, lm, rng, strength=0.5, **kw):
     inserts = max(1, int(len(flat) * 0.012 * strength))
     for _ in range(inserts):
         pos = int(rng.integers(2, max(3, len(flat) - 2)))
-        flat[pos:pos] = [str(rng.choice(DISCOURSE))]
+        flat[pos:pos] = [str(rng.choice(LEXICON["discourse"]))]
     # 长句拆分
     for _ in range(max(1, int(len(flat) * 0.008 * strength))):
         pos = int(rng.integers(20, max(21, len(flat) - 20)))
@@ -116,7 +133,7 @@ def a4_burstiness(toks, lm, rng, strength=0.6, **kw):
     # 口语化插入语
     for _ in range(max(1, int(len(out) * 0.010 * strength))):
         pos = int(rng.integers(2, max(3, len(out) - 2)))
-        phrase = str(rng.choice(COLLOQUIAL)).split()
+        phrase = str(rng.choice(LEXICON["colloquial"])).split()
         out[pos:pos] = phrase
     return out
 
@@ -125,13 +142,13 @@ def a6_style_prompt(toks, lm, rng, strength=0.5, **kw):
     """模拟「用更自然/更文学的语言重写」的自编辑提示：抬高词汇意外度 + 个人化措辞。"""
     out = a1_lexical(toks, lm, rng, strength=0.35 * strength)
     for i, t in enumerate(out):
-        if t in CONNECTORS and rng.random() < 0.7:
+        if t in LEXICON["connectors"] and rng.random() < 0.7:
             c = _candidate(lm, out, i, rng, 20, 90)
             if c:
                 out[i] = c
     for _ in range(max(1, int(len(out) * 0.010 * strength))):
         pos = int(rng.integers(3, max(4, len(out) - 3)))
-        out[pos:pos] = str(rng.choice(COLLOQUIAL)).split()
+        out[pos:pos] = str(rng.choice(LEXICON["colloquial"])).split()
     return out
 
 

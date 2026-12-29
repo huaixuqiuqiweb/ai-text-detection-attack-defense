@@ -1,0 +1,17 @@
+{
+  "title": "演示文章：关于机器文本检测的几个月笔记（构造文本）",
+  "input_file": "data/user_article_demo.txt",
+  "language": "zh",
+  "n_chars": 2716,
+  "n_tokens": 2614,
+  "block_size": 50,
+  "n_blocks": 52,
+  "n_train_blocks": 36,
+  "n_test_blocks": 16,
+  "n_eval_user": 11,
+  "vocab_size": 471,
+  "seed": 20261229,
+  "representation": "中文：单字 + ASCII 词 + 统一标点；英文：小写词级",
+  "protocol": "复用 Experiment.e1/e2/e3/e4；阈值在原始人类样本上校准，攻击后不重校准",
+  "boundary": "白盒代理设定；只报告相对分数变化与固定阈值跨越情况，不输出 AI 概率、不判定作者、不保证对真实商用检测器有效"
+}

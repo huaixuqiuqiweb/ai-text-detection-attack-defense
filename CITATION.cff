@@ -10,7 +10,8 @@ repository-code: "https://github.com/huaixuqiuqiweb/ai-text-detection-attack-def
 abstract: >-
   原理级复现 8 类开源 AI 文本检测器与 KGW 水印，构建分层样本集，开展 E1–E5
   对照实验（基线检测、10 种规避改写、水印擦除与伪造、误报群体分层、多解码配置），
-  落盘全量 CSV/JSON 与 9 张对比图；并给出缺陷与伦理分析、写作质量辅助工具，
+  落盘全量 CSV/JSON 与 10 张对比图；提供个人文章输入通道（可传自己的文章做对抗检测对照），
+  并给出缺陷与伦理分析、写作质量辅助工具，
   以及不以检测结果直接认定作弊的教师端多模态研判流程设计。
 keywords:
   - AI-generated text detection
@@ -19,3 +20,5 @@ keywords:
   - false positive
   - academic integrity
   - reproducible experiment
+  - user-provided text
+  - Chinese character-level tokenization
