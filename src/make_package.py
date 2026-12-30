@@ -4,6 +4,8 @@
     python -m src.make_package
     python -m src.make_package --out /path/to/submission.zip
 
+默认输出到工作区根目录（ROOT 内），文件名固定，便于在 IDE 文件树中直接查看；
+.gitignore 已排除 *.zip，故不会进入仓库或被推送。
 包内根目录为「文本AI检测_去AI特征攻防研究_提交包/」，并生成 MANIFEST.csv 清单。
 排除：.workbuddy/、__pycache__、*.pyc、dist/、*.zip、.git/、临时文件。
 """
@@ -13,7 +15,6 @@ import argparse
 import csv
 import io
 import zipfile
-from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -93,8 +94,8 @@ def build(out_path: Path) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="生成提交压缩包")
-    ap.add_argument("--out", default=str(ROOT.parent / ("文本AI检测_去AI特征攻防研究_提交包_"
-                                                       + datetime.now().strftime("%Y%m%d") + ".zip")))
+    ap.add_argument("--out", default=str(ROOT / "文本AI检测_去AI特征攻防研究_提交包_20261229.zip"),
+                    help="输出路径，默认工作区根目录内的固定文件名")
     a = ap.parse_args()
     build(Path(a.out))
 
