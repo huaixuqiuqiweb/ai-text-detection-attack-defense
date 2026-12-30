@@ -22,6 +22,8 @@ PKG_ROOT = "文本AI检测_去AI特征攻防研究_提交包"
 
 EXCLUDE_DIRS = {".workbuddy", "__pycache__", "dist", ".git", ".venv", "venv",
                 ".vscode", ".idea", ".ipynb_checkpoints"}
+# 对齐 .gitignore 的 *提交包*/ ：排除压缩包被预览工具解压出来的副本目录
+EXCLUDE_DIR_KEYWORDS = ("提交包",)
 EXCLUDE_SUFFIX = {".pyc", ".pyo", ".zip", ".tmp", ".cache"}
 
 CATEGORY = {
@@ -53,6 +55,8 @@ def collect() -> list[Path]:
         rel = p.relative_to(ROOT).as_posix()
         parts = set(p.relative_to(ROOT).parts[:-1])
         if parts & EXCLUDE_DIRS or p.suffix.lower() in EXCLUDE_SUFFIX:
+            continue
+        if any(any(k in part for k in EXCLUDE_DIR_KEYWORDS) for part in parts):
             continue
         if rel in ("MANIFEST.csv",):
             continue
